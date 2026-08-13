@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ChatGPT Dark Color System */
+  --bg-app: #000000;                  /* Pure Black */
+  --bg-sidebar: #171717;              /* ChatGPT Sidebar Charcoal */
+  --bg-sidebar-hover: #212121;
+  --bg-sidebar-active: #2f2f2f;
+  
+  --bg-chat: #212121;                 /* ChatGPT Workspace Dark */
+  --bg-card: #2f2f2f;                 /* ChatGPT Modal / Card Surface */
+  --bg-input: #2f2f2f;                /* ChatGPT Composer Pill Container */
+  
+  --brand-primary: #ffffff;           /* Minimalist White Primary */
+  --brand-accent: #10a37f;            /* ChatGPT Signature OpenAI Green */
+  --brand-accent-hover: #1a7f64;
+
+  /* Message Bubbles */
+  --bg-bubble-me: #ececec;            /* ChatGPT User Bubble - Whitish Light Gray */
+  --text-bubble-me: #0d0d0d;         /* Dark Text for Readability */
+  --bg-bubble-peer: #2f2f2f;          /* ChatGPT Peer Dark Bubble */
+  --text-bubble-peer: #f4f4f5;        /* Crisp Light Text */
+
+  /* Text Hierarchy */
+  --text-primary: #ececec;
+  --text-secondary: #b4b4b4;
+  --text-muted: #8e8e93;
+  --danger-red: #ef4444;
+
+  /* Typography */
+  --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-code: 'Söhne Mono', 'Fira Code', Monaco, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #565656;
+}
+
+/* ChatGPT Button Utilities */
+.btn-chatgpt-primary {
+  background: #ffffff;
+  color: #0d0d0d;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  transition: all 0.15s ease;
+}
+.btn-chatgpt-primary:hover {
+  background: #e3e3e3;
+  transform: translateY(-1px);
+}
+.btn-chatgpt-primary:active {
+  transform: translateY(0);
+}
+
+.btn-chatgpt-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.btn-chatgpt-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-chatgpt-green {
+  background: var(--brand-accent);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  transition: all 0.15s ease;
+}
+.btn-chatgpt-green:hover {
+  background: var(--brand-accent-hover);
+}
+
+.chatgpt-input {
+  background: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+.chatgpt-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+/* ChatGPT Date Divider */
+.chatgpt-date-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.chatgpt-date-divider::before,
+.chatgpt-date-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.chatgpt-date-divider span {
+  padding: 0 1rem;
+}
+
+/* Message Row Hover */
+.chatgpt-message-row {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: background 0.12s ease;
+}
+.chatgpt-message-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Floating Action Toolbar */
+.chatgpt-actions-toolbar {
+  position: absolute;
+  top: -14px;
+  background: #2f2f2f;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.4rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+.chatgpt-message-row:hover .chatgpt-actions-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chatgpt-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s ease;
+}
+.chatgpt-action-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* Modal Animations */
+@keyframes chatgptModalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-chatgpt-modal {
+  animation: chatgptModalFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Advanced Security Modal Animations */
+@keyframes security-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 163, 127, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 16px rgba(16, 163, 127, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 163, 127, 0);
+  }
+}
+.security-pulse-ring {
+  animation: security-pulse-ring 2.4s infinite cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes security-laser-scan {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+.security-laser-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #10a37f 50%, transparent 100%);
+  box-shadow: 0 0 8px #10a37f;
+  animation: security-laser-scan 3s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes holographic-glow {
+  0%, 100% {
+    border-color: rgba(16, 163, 127, 0.3);
+    box-shadow: 0 0 20px rgba(16, 163, 127, 0.15);
+  }
+  50% {
+    border-color: rgba(16, 163, 127, 0.7);
+    box-shadow: 0 0 35px rgba(16, 163, 127, 0.35);
+  }
+}
+.holographic-glow-card {
+  animation: holographic-glow 4s infinite ease-in-out;
+}
